@@ -1,4 +1,4 @@
-{% load static %}<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{{ site.tagline }}"><title>{% block title %}{{ site.organization_name }}{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}"></head><body><header class="site-header">
+{% load static %}<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{{ site.tagline }}"><title>{% block title %}{{ site.organization_name }}{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}?v=navfix-20261225-2"></head><body><header class="site-header">
     <div class="floating-nav-shell">
         <nav class="floating-nav" data-floating-nav aria-label="Navigasi utama">
             <a class="nav-brand" href="{% url 'home' %}" aria-label="Beranda {{ site.organization_name }}">
@@ -96,4 +96,4 @@
         <div class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Pilih</span><span><kbd>Enter</kbd> Buka</span><span><kbd>Esc</kbd> Tutup</span></div>
     </div>
 </dialog><main>{% if messages %}<div class="wrap messages">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main><footer><div class="wrap foot"><div><h3>{{ site.organization_name }}</h3><p>{{ site.description|default:site.tagline }}</p></div><div><b>Hubungi kami</b><p>{{ site.address|linebreaksbr }}</p><p>{{ site.email }}{% if site.phone %} · {{ site.phone }}{% endif %}</p></div><div><b>Kelola website</b><p><a href="{% url 'login' %}">Masuk pengelola</a></p></div></div><div class="copyright">© {% now "Y" %} {{ site.organization_name }}. Semua hak dilindungi.</div></footer><script src="{% static 'js/scroll-effects.js' %}" defer></script>
-<script src="{% static 'js/navigation.js' %}" defer></script></body></html>
+<script src="{% static 'js/navigation.js' %}?v=navfix-20261225-2" defer></script></body></html>

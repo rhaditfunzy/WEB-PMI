@@ -1,20 +1,22 @@
 from pathlib import Path
 import os
+from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-development-only-not-for-production",
-)
-DEBUG = True
+
+load_dotenv(BASE_DIR / ".env")
+
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+DEBUG = False
+
 ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    ".devtunnels.ms",
+    "RhaditSaputra.pythonanywhere.com",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://*.devtunnels.ms",
+    "https://RhaditSaputra.pythonanywhere.com",
 ]
 
 INSTALLED_APPS = [
@@ -67,3 +69,6 @@ LOGOUT_REDIRECT_URL = "home"
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = False
 X_FRAME_OPTIONS = "DENY"
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+SECURE_SSL_REDIRECT = False

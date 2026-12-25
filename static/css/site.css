@@ -228,3 +228,83 @@
         scroll-behavior: auto;
     }
 }
+
+/* Perbaikan final: hanya area foto galeri yang bergulir horizontal.
+   Dokumen/halaman tetap memakai gulir vertikal normal. */
+.gallery-section {
+    display: block;
+    width: min(1120px, calc(100% - 40px));
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.gallery-scroller {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--coral) var(--pale);
+}
+
+.gallery-scroller::-webkit-scrollbar {
+    height: 8px;
+}
+.gallery-scroller::-webkit-scrollbar-track {
+    background: var(--pale);
+    border-radius: 99px;
+}
+.gallery-scroller::-webkit-scrollbar-thumb {
+    background: var(--coral);
+    border-radius: 99px;
+}
+
+.gallery-scroller .gallery {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 18px;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.gallery-scroller .gallery figure {
+    flex: 0 0 clamp(250px, 32vw, 360px);
+    width: clamp(250px, 32vw, 360px);
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 560px) {
+    .gallery-section {
+        width: calc(100% - 30px);
+    }
+
+    .gallery-scroller {
+        width: 100%;
+        touch-action: pan-x pan-y;
+    }
+
+    .gallery-scroller .gallery figure {
+        flex-basis: min(82vw, 330px);
+        width: min(82vw, 330px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-scroller {
+        scroll-behavior: auto;
+    }
+}

@@ -148,3 +148,65 @@
         transition: none;
     }
 }
+
+/* FIX: halaman tetap vertikal, hanya foto yang horizontal */
+
+/* Cegah seluruh dokumen melebar ke samping */
+html {
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* Wadah galeri mengikuti lebar layar */
+.gallery-section {
+    display: block;
+    width: min(1120px, calc(100% - 40px));
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Hanya area ini yang boleh bergulir horizontal */
+.gallery-scroller {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    contain: inline-size;
+}
+
+/* Deretan foto tetap memanjang di dalam wadah */
+.gallery {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    gap: 18px;
+}
+
+.gallery figure {
+    flex: 0 0 clamp(250px, 32vw, 360px);
+    min-width: 0;
+}
+
+/* Penyesuaian ponsel */
+@media (max-width: 560px) {
+    .gallery-section {
+        width: calc(100% - 30px);
+    }
+
+    .gallery figure {
+        flex-basis: 82vw;
+    }
+}

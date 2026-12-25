@@ -4,37 +4,117 @@
     const desktopQuery = window.matchMedia("(min-width: 851px)");
     const mobileQuery = window.matchMedia("(max-width: 850px)");
 
-    // Desktop: floating pill menyusut menjadi ikon saat halaman digulir.
+    // Desktop: navbar mengecil menjadi satu tombol menu, lalu melebar kembali.
     const floatingNav = document.querySelector("[data-floating-nav]");
     const expandButton = document.querySelector("[data-nav-expand]");
+    const compactNavWidth = 60;
 
-    const syncFloatingNav = () => {
+    const animateNavWidth = (fromWidth, toWidth) => {
+        if (!floatingNav) return;
+        floatingNav.style.width = `${Math.round(fromWidth)}px`;
+        // Memaksa browser membaca layout agar transisi dimulai dari lebar saat ini.
+        void floatingNav.offsetWidth;
+        window.requestAnimationFrame(() => {
+            floatingNav.style.width = `${Math.round(toWidth)}px`;
+        });
+    };
+
+    const enterCompactNav = (animate = true) => {
+        if (!floatingNav) return;
+        const currentWidth = floatingNav.getBoundingClientRect().width;
+        floatingNav.classList.add("is-compact");
+        floatingNav.classList.remove("is-expanded");
+        if (expandButton) {
+            expandButton.setAttribute("aria-expanded", "false");
+            expandButton.setAttribute("aria-label", "Perluas navigasi");
+            expandButton.setAttribute("title", "Perluas navigasi");
+        }
+        if (animate) animateNavWidth(currentWidth, compactNavWidth);
+        else floatingNav.style.width = `${compactNavWidth}px`;
+    };
+
+    const leaveCompactNav = (animate = true) => {
+        if (!floatingNav) return;
+        const currentWidth = floatingNav.getBoundingClientRect().width;
+        floatingNav.classList.remove("is-compact", "is-expanded");
+        floatingNav.style.width = "max-content";
+        const expandedWidth = floatingNav.getBoundingClientRect().width;
+        floatingNav.style.width = `${Math.round(currentWidth)}px`;
+        if (animate) animateNavWidth(currentWidth, expandedWidth);
+        else floatingNav.style.width = "";
+        if (expandButton) {
+            expandButton.setAttribute("aria-expanded", "false");
+            expandButton.setAttribute("aria-label", "Perluas navigasi");
+            expandButton.setAttribute("title", "Perluas navigasi");
+        }
+    };
+
+    const expandCompactNav = () => {
+        if (!floatingNav) return;
+        const currentWidth = floatingNav.getBoundingClientRect().width;
+        floatingNav.classList.add("is-expanded");
+        floatingNav.style.width = "max-content";
+        const expandedWidth = floatingNav.getBoundingClientRect().width;
+        floatingNav.style.width = `${Math.round(currentWidth)}px`;
+        animateNavWidth(currentWidth, expandedWidth);
+        if (expandButton) {
+            expandButton.setAttribute("aria-expanded", "true");
+            expandButton.setAttribute("aria-label", "Ciutkan navigasi");
+            expandButton.setAttribute("title", "Ciutkan navigasi");
+        }
+    };
+
+    const collapseCompactNav = () => {
+        if (!floatingNav) return;
+        const currentWidth = floatingNav.getBoundingClientRect().width;
+        floatingNav.classList.remove("is-expanded");
+        animateNavWidth(currentWidth, compactNavWidth);
+        if (expandButton) {
+            expandButton.setAttribute("aria-expanded", "false");
+            expandButton.setAttribute("aria-label", "Perluas navigasi");
+            expandButton.setAttribute("title", "Perluas navigasi");
+        }
+    };
+
+    const syncFloatingNav = (animate = true) => {
         if (!floatingNav) return;
         if (!desktopQuery.matches) {
             floatingNav.classList.remove("is-compact", "is-expanded");
+            floatingNav.style.width = "";
             if (expandButton) expandButton.setAttribute("aria-expanded", "false");
             return;
         }
-        if (window.scrollY > 88) {
-            floatingNav.classList.add("is-compact");
-        } else {
-            floatingNav.classList.remove("is-compact", "is-expanded");
-            if (expandButton) expandButton.setAttribute("aria-expanded", "false");
+
+        const shouldBeCompact = window.scrollY > 88;
+        const isCompact = floatingNav.classList.contains("is-compact");
+
+        if (shouldBeCompact && !isCompact) {
+            enterCompactNav(animate);
+        } else if (!shouldBeCompact && isCompact) {
+            leaveCompactNav(animate);
+        } else if (shouldBeCompact && isCompact && !animate) {
+            // Hitung ulang lebar saat ukuran jendela berubah, tanpa memutus transisi klik.
+            floatingNav.style.width = floatingNav.classList.contains("is-expanded")
+                ? "max-content"
+                : `${compactNavWidth}px`;
+        } else if (!shouldBeCompact) {
+            floatingNav.style.width = "";
         }
     };
 
     if (floatingNav) {
-        window.addEventListener("scroll", syncFloatingNav, { passive: true });
-        window.addEventListener("resize", syncFloatingNav, { passive: true });
-        syncFloatingNav();
+        window.addEventListener("scroll", () => syncFloatingNav(true), { passive: true });
+        window.addEventListener("resize", () => syncFloatingNav(false), { passive: true });
+        syncFloatingNav(false);
     }
 
     expandButton?.addEventListener("click", () => {
-        if (!floatingNav) return;
-        const expanded = floatingNav.classList.toggle("is-expanded");
-        expandButton.setAttribute("aria-expanded", String(expanded));
-        expandButton.setAttribute("aria-label", expanded ? "Ciutkan navigasi" : "Perluas navigasi");
-        expandButton.setAttribute("title", expanded ? "Ciutkan navigasi" : "Perluas navigasi");
+        if (!floatingNav || !floatingNav.classList.contains("is-compact")) return;
+        if (floatingNav.classList.contains("is-expanded")) {
+            collapseCompactNav();
+        } else {
+            expandCompactNav();
+        }
     });
 
     // Mobile: tab Lainnya membuka empat halaman sekunder.

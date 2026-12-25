@@ -204,18 +204,72 @@
 .command-trigger:hover{border-color:var(--coral-soft);background:var(--pale);color:var(--red-dark)}
 .command-trigger kbd,.command-footer kbd{padding:3px 5px;border:1px solid #e7e7e7;border-radius:5px;background:#f7f7f7;color:#5e5e5e;font:600 .65rem 'DM Sans',Arial,sans-serif}
 .nav-expand-toggle{display:none;width:40px;height:40px;place-items:center;border:0;border-radius:50%;background:var(--pale);color:var(--red);cursor:pointer}
-.nav-expand-toggle svg{transition:transform .25s ease}
+.nav-brand,.nav-divider,.desktop-nav-links,.command-trigger{
+    transition:opacity .24s ease,transform .34s cubic-bezier(.22,1,.36,1),visibility 0s linear .24s;
+}
+.nav-expand-toggle{
+    transition:background .24s ease,color .24s ease,box-shadow .24s ease,transform .24s ease;
+}
+.nav-expand-toggle svg{overflow:visible}
+.nav-menu-glyph,.nav-close-glyph{
+    transform-origin:12px 12px;
+    transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1);
+}
+.nav-close-glyph{opacity:0;transform:scale(.72)}
 .floating-nav.is-compact{gap:7px;padding:7px 9px}
 .floating-nav.is-compact .nav-expand-toggle{display:grid}
-.floating-nav.is-compact:not(.is-expanded) .nav-brand-copy,.floating-nav.is-compact:not(.is-expanded) .nav-divider,.floating-nav.is-compact:not(.is-expanded) .nav-label,.floating-nav.is-compact:not(.is-expanded) .command-label,.floating-nav.is-compact:not(.is-expanded) .command-trigger kbd{display:none}
-.floating-nav.is-compact:not(.is-expanded) .nav-brand{margin:0 2px}
-.floating-nav.is-compact:not(.is-expanded) .nav-link{width:40px;min-width:40px;padding:0}
-.floating-nav.is-compact:not(.is-expanded) .command-trigger{width:40px;padding:0}
-.floating-nav.is-compact.is-expanded .nav-brand-copy{display:block}
-.floating-nav.is-compact.is-expanded .nav-divider{display:block}
-.floating-nav.is-compact.is-expanded .nav-label,.floating-nav.is-compact.is-expanded .command-label{display:inline}
-.floating-nav.is-compact.is-expanded .command-trigger kbd{display:inline-block}
-.floating-nav.is-compact.is-expanded .nav-expand-toggle svg{transform:rotate(180deg)}
+.floating-nav.is-compact:not(.is-expanded){
+    width:60px;
+    min-height:60px;
+    padding:6px;
+    gap:0;
+    justify-content:center;
+}
+.floating-nav.is-compact:not(.is-expanded) .nav-brand,
+.floating-nav.is-compact:not(.is-expanded) .nav-divider,
+.floating-nav.is-compact:not(.is-expanded) .desktop-nav-links,
+.floating-nav.is-compact:not(.is-expanded) .command-trigger{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(.88);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+.floating-nav.is-compact:not(.is-expanded) .nav-expand-toggle{
+    width:46px;
+    height:46px;
+    display:grid;
+    background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);
+    color:#fff;
+    box-shadow:0 7px 20px rgba(226,10,22,.27),inset 0 1px 0 rgba(255,255,255,.22);
+    transform:scale(1);
+}
+.floating-nav.is-compact:not(.is-expanded) .nav-expand-toggle:hover{
+    filter:brightness(.96);
+    transform:scale(1.055);
+}
+.floating-nav.is-compact.is-expanded .nav-brand,
+.floating-nav.is-compact.is-expanded .nav-divider,
+.floating-nav.is-compact.is-expanded .desktop-nav-links,
+.floating-nav.is-compact.is-expanded .command-trigger{
+    position:static;
+    left:auto;
+    top:auto;
+    transform:none;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transition-delay:0s;
+}
+.floating-nav.is-compact.is-expanded .nav-expand-toggle{
+    background:var(--pale);
+    color:var(--red);
+    box-shadow:none;
+}
+.floating-nav.is-compact.is-expanded .nav-menu-glyph{opacity:0;transform:scale(.72)}
+.floating-nav.is-compact.is-expanded .nav-close-glyph{opacity:1;transform:scale(1)}
 .mobile-tabbar,.mobile-more-panel{display:none}
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .command-dialog{width:min(560px,calc(100vw - 28px));max-width:none;max-height:min(680px,calc(100dvh - 40px));padding:0;border:1px solid rgba(255,255,255,.85);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 28px 100px rgba(0,0,0,.28);overflow:hidden}

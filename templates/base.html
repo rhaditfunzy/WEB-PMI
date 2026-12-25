@@ -1,1 +1,99 @@
-{% load static %}<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{{ site.tagline }}"><title>{% block title %}{{ site.organization_name }}{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}"></head><body><header class="top"><div class="wrap nav"><a class="brand" href="{% url 'home' %}">{% if site.logo %}<img src="{{ site.logo.url }}" alt="Logo">{% endif %}<span>{{ site.organization_name }}<small>{{ site.tagline }}</small></span></a><button class="menu-toggle" onclick="document.querySelector('.links').classList.toggle('open')" aria-label="Buka menu">☰</button><nav class="links"><a href="{% url 'about' %}">Tentang</a><a href="{% url 'news_list' %}">Berita</a><a href="{% url 'events' %}">Agenda</a><a href="{% url 'organization' %}">Organisasi</a><a href="{% url 'gallery' %}">Galeri</a><a href="{% url 'documents' %}">Dokumen</a><a href="{% url 'contact' %}">Kontak</a></nav></div></header><main>{% if messages %}<div class="wrap messages">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main><footer><div class="wrap foot"><div><h3>{{ site.organization_name }}</h3><p>{{ site.description|default:site.tagline }}</p></div><div><b>Hubungi kami</b><p>{{ site.address|linebreaksbr }}</p><p>{{ site.email }}{% if site.phone %} · {{ site.phone }}{% endif %}</p></div><div><b>Kelola website</b><p><a href="{% url 'login' %}">Masuk pengelola</a></p></div></div><div class="copyright">© {% now "Y" %} {{ site.organization_name }}. Semua hak dilindungi.</div></footer><script src="{% static 'js/scroll-effects.js' %}" defer></script></body></html>
+{% load static %}<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{{ site.tagline }}"><title>{% block title %}{{ site.organization_name }}{% endblock %}</title><link rel="stylesheet" href="{% static 'css/site.css' %}"></head><body><header class="site-header">
+    <div class="floating-nav-shell">
+        <nav class="floating-nav" data-floating-nav aria-label="Navigasi utama">
+            <a class="nav-brand" href="{% url 'home' %}" aria-label="Beranda {{ site.organization_name }}">
+                {% if site.logo %}
+                    <img src="{{ site.logo.url }}" alt="Logo {{ site.organization_name }}">
+                {% else %}
+                    <span class="nav-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="currentColor"/></svg></span>
+                {% endif %}
+                <span class="nav-brand-copy"><b>{{ site.organization_name }}</b><small>Palang Merah Indonesia</small></span>
+            </a>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <div class="desktop-nav-links">
+                <a class="nav-link {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}" aria-label="Tentang" href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span class="nav-label">Tentang</span>
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'news_list' or request.resolver_match.url_name == 'news_detail' %}is-active{% endif %}" aria-label="Berita" href="{% url 'news_list' %}" {% if request.resolver_match.url_name == 'news_list' or request.resolver_match.url_name == 'news_detail' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span class="nav-label">Berita</span>
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'events' %}is-active{% endif %}" aria-label="Agenda" href="{% url 'events' %}" {% if request.resolver_match.url_name == 'events' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m-3 3h3"/></svg><span class="nav-label">Agenda</span>
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'organization' %}is-active{% endif %}" aria-label="Organisasi" href="{% url 'organization' %}" {% if request.resolver_match.url_name == 'organization' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20"/></svg><span class="nav-label">Organisasi</span>
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'gallery' %}is-active{% endif %}" aria-label="Galeri" href="{% url 'gallery' %}" {% if request.resolver_match.url_name == 'gallery' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="nav-label">Galeri</span>
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'documents' %}is-active{% endif %}" aria-label="Dokumen" href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h7"/></svg><span class="nav-label">Dokumen</span>
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}" aria-label="Kontak" href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="nav-label">Kontak</span>
+                </a>
+            </div>
+
+            <div class="nav-tools">
+                <button class="command-trigger" type="button" data-command-open aria-label="Buka command palette, Ctrl K" title="Cari halaman (Ctrl+K)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="command-label">Cari</span><kbd>Ctrl K</kbd>
+                </button>
+                <button class="nav-expand-toggle" type="button" data-nav-expand aria-label="Perluas navigasi" aria-expanded="false" title="Perluas navigasi">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<nav class="mobile-tabbar" aria-label="Navigasi utama ponsel">
+    <a class="mobile-tab {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.5 9 7.5V21h-6v-7H9v7H3z"/></svg><span>Beranda</span>
+    </a>
+    <a class="mobile-tab {% if request.resolver_match.url_name == 'news_list' or request.resolver_match.url_name == 'news_detail' %}is-active{% endif %}" href="{% url 'news_list' %}" {% if request.resolver_match.url_name == 'news_list' or request.resolver_match.url_name == 'news_detail' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Berita</span>
+    </a>
+    <a class="mobile-tab {% if request.resolver_match.url_name == 'events' %}is-active{% endif %}" href="{% url 'events' %}" {% if request.resolver_match.url_name == 'events' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m-3 3h3"/></svg><span>Agenda</span>
+    </a>
+    <a class="mobile-tab {% if request.resolver_match.url_name == 'gallery' %}is-active{% endif %}" href="{% url 'gallery' %}" {% if request.resolver_match.url_name == 'gallery' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Galeri</span>
+    </a>
+    <button class="mobile-tab mobile-more-toggle {% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'organization' or request.resolver_match.url_name == 'documents' or request.resolver_match.url_name == 'contact' %}is-active{% endif %}" type="button" data-mobile-more-toggle aria-expanded="false" aria-controls="mobile-more-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Lainnya</span>
+    </button>
+</nav>
+
+<div class="mobile-more-panel" id="mobile-more-panel" data-mobile-more hidden>
+    <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Tentang</a>
+    <a href="{% url 'organization' %}" {% if request.resolver_match.url_name == 'organization' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/></svg>Organisasi</a>
+    <a href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h7"/></svg>Dokumen</a>
+    <a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Kontak</a>
+</div>
+
+<dialog class="command-dialog" data-command-dialog aria-labelledby="command-title">
+    <div class="command-panel">
+        <div class="command-heading">
+            <div><h2 id="command-title">Lompat ke halaman</h2><p>Cari halaman website PMI dengan cepat.</p></div>
+            <button class="command-close" type="button" data-command-close aria-label="Tutup command palette">×</button>
+        </div>
+        <label class="visually-hidden" for="command-search">Cari halaman atau menu</label>
+        <div class="command-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="command-search" type="search" placeholder="Ketik nama halaman..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results"></div>
+        <div class="command-results" id="command-results" role="listbox" aria-label="Hasil navigasi">
+            <a class="command-option" id="command-home" role="option" aria-selected="true" data-command-item data-keywords="awal utama home beranda" href="{% url 'home' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.8 9-7.5 9 7.5V21h-6v-7H9v7H3z"/></svg><span>Beranda</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-about" role="option" aria-selected="false" data-command-item data-keywords="tentang profil sejarah pmi" href="{% url 'about' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Tentang</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-news" role="option" aria-selected="false" data-command-item data-keywords="berita artikel kabar informasi" href="{% url 'news_list' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg><span>Berita</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-events" role="option" aria-selected="false" data-command-item data-keywords="agenda kegiatan acara jadwal" href="{% url 'events' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Agenda</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-organization" role="option" aria-selected="false" data-command-item data-keywords="organisasi pengurus struktur anggota" href="{% url 'organization' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/></svg><span>Organisasi</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-gallery" role="option" aria-selected="false" data-command-item data-keywords="galeri foto dokumentasi gambar" href="{% url 'gallery' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Galeri</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-documents" role="option" aria-selected="false" data-command-item data-keywords="dokumen arsip unduhan berkas" href="{% url 'documents' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7m-7 4h7"/></svg><span>Dokumen</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-contact" role="option" aria-selected="false" data-command-item data-keywords="kontak alamat telepon email hubungi" href="{% url 'contact' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Kontak</span><small>Buka halaman</small></a>
+            <a class="command-option" id="command-login" role="option" aria-selected="false" data-command-item data-keywords="masuk admin pengelola dashboard login" href="{% url 'login' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3"/><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Masuk pengelola</span><small>Buka halaman</small></a>
+        </div>
+        <p class="command-empty" data-command-empty hidden>Tidak ada halaman yang cocok.</p>
+        <div class="command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Pilih</span><span><kbd>Enter</kbd> Buka</span><span><kbd>Esc</kbd> Tutup</span></div>
+    </div>
+</dialog><main>{% if messages %}<div class="wrap messages">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main><footer><div class="wrap foot"><div><h3>{{ site.organization_name }}</h3><p>{{ site.description|default:site.tagline }}</p></div><div><b>Hubungi kami</b><p>{{ site.address|linebreaksbr }}</p><p>{{ site.email }}{% if site.phone %} · {{ site.phone }}{% endif %}</p></div><div><b>Kelola website</b><p><a href="{% url 'login' %}">Masuk pengelola</a></p></div></div><div class="copyright">© {% now "Y" %} {{ site.organization_name }}. Semua hak dilindungi.</div></footer><script src="{% static 'js/scroll-effects.js' %}" defer></script>
+<script src="{% static 'js/navigation.js' %}" defer></script></body></html>
